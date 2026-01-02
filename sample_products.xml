@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+<product>
+<id>p-123</id>
+<name>Red T-shirt</name>
+<description>Comfortable cotton t-shirt</description>
+<price>19.99</price>
+</product>
+<product>
+<id>p-124</id>
+<name>Blue Jeans</name>
+<description>Classic denim</description>
+<price>49.5</price>
+</product>
+<product>
+<id>p-125</id>
+<name>Naruto</name>
+<description>manga</description>
+<price>15</price>
+</product>
+<product>
+<id>p-126</id>
+<name>One Piece</name>
+<description>manga</description>
+<price>15</price>
+</product>
+<product>
+<id>p-127</id>
+<name>Tokyo Ghoul</name>
+<description>Manga</description>
+<price>16</price>
+</product>
+<product>
+<id>p-128</id>
+<name>Basket ball</name>
+<description>sport</description>
+<price>30</price>
+</product>
+</products>

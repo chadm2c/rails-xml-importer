@@ -1,0 +1,474 @@
+<% content_for :title, "Artisanal Tea Brand - Premium Tea Collections" %>
+
+<% content_for :head do %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Typography */
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .font-sans { font-family: 'Inter', sans-serif; }
+    
+    /* Color Palette */
+    :root {
+      --sage-green: #9D4EDD;
+      --sage-green-dark: #7B2CBF;
+      --sage-green-light: #A8C088;
+      --warm-terracotta: #FF5D8F;
+      --warm-terracotta-dark: #A85D42;
+      --cream: #1A1A2E;
+      --warm-white: #1A1A2E;
+      --charcoal: white;
+      --soft-gray: #6B6B6B;
+      --accent-gold: #D4AF37;
+    }
+    
+    body.tea-brand {
+      background: var(--warm-white);
+      color: var(--charcoal);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+    }
+    
+    /* Hero Section */
+    .hero-section {
+      min-height: 90vh;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--warm-white) 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><rect fill="%23F5F1E8" width="400" height="600"/><circle cx="200" cy="150" r="80" fill="%2387A96B" opacity="0.1"/><circle cx="300" cy="400" r="100" fill="%23C97D60" opacity="0.08"/></svg>') no-repeat center;
+      background-size: cover;
+      opacity: 0.3;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    
+    .hero-text p {
+      font-size: 1.25rem;
+      color: var(--soft-gray);
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+    }
+    
+    .btn-explore {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: var(--sage-green);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 1rem;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(157, 78, 221, 0.3);
+      letter-spacing: 0.5px;
+    }
+    
+    .btn-explore:hover {
+      background: var(--sage-green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(157, 78, 221, 0.4);
+    }
+    
+    .hero-image {
+      position: relative;
+      height: 600px;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+    
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(157, 78, 221, 0.1) 0%, rgba(201, 125, 96, 0.1) 100%);
+    }
+    
+    /* Section Styling */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      color: var(--charcoal);
+      text-align: center;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+    
+    .section-subtitle {
+      text-align: center;
+      color: var(--soft-gray);
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto 4rem;
+    }
+    
+    /* Our Story Section */
+    .story-section {
+      background: var(--cream);
+      position: relative;
+    }
+    
+    .story-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--sage-green), transparent);
+    }
+    
+    .story-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    
+    .story-text {
+      font-size: 1.125rem;
+      line-height: 1.9;
+      color: var(--charcoal);
+    }
+    
+    .story-text p {
+      margin-bottom: 1.5rem;
+    }
+    
+    .story-image {
+      height: 500px;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+    
+    .story-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--sage-green);
+      border-radius: 4px;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    
+    /* Featured Collections */
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    
+    .collection-card {
+      background: #1A1A2E;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(157, 78, 221, 0.1);
+    }
+    
+    .collection-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .collection-image {
+      height: 300px;
+      background: linear-gradient(135deg, var(--sage-green-light), var(--warm-terracotta));
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .collection-content {
+      padding: 2rem;
+    }
+    
+    .collection-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.75rem;
+    }
+    
+    .collection-description {
+      color: var(--soft-gray);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    
+    .collection-link {
+      color: var(--sage-green);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+    
+    .collection-link:hover {
+      color: var(--sage-green-dark);
+    }
+    
+    /* Testimonials Carousel */
+    .testimonials-section {
+      background: var(--warm-white);
+      position: relative;
+    }
+    
+    .testimonials-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--warm-terracotta), transparent);
+    }
+    
+    .testimonials-carousel {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .testimonial-card {
+      background: #1A1A2E;
+      padding: 3rem;
+      border-radius: 4px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      border-top: 3px solid var(--sage-green);
+    }
+    
+    .testimonial-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--charcoal);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    
+    .testimonial-quote::before {
+      content: '"';
+      font-size: 4rem;
+      color: var(--sage-green);
+      opacity: 0.2;
+      position: absolute;
+      top: -1rem;
+      left: -1rem;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.25rem;
+    }
+    
+    .testimonial-location {
+      color: var(--soft-gray);
+      font-size: 0.9rem;
+    }
+    
+    .testimonial-stars {
+      color: var(--accent-gold);
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+    
+    /* Elegant Dividers */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(157, 78, 221, 0.3), transparent);
+      margin: 4rem 0;
+      max-width: 200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .hero-image {
+        height: 400px;
+      }
+      
+      .story-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .collections-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .section {
+        padding: 4rem 1.5rem;
+      }
+    }
+    
+    /* Placeholder Images */
+    .placeholder-image {
+      background: linear-gradient(135deg, var(--sage-green-light) 0%, var(--warm-terracotta) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 300;
+      opacity: 0.7;
+    }
+  </style>
+<% end %>
+
+<div class="tea-brand-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="font-serif">Crafted with Care,<br>Steeped in Tradition</h1>
+        <p class="font-sans">Discover the world's finest artisanal teas, carefully sourced from remote gardens and blended with time-honored expertise. Each cup tells a story of passion, quality, and the art of tea making.</p>
+        <a href="#collections" class="btn-explore">Explore Blends</a>
+      </div>
+      <div class="hero-image placeholder-image">
+        <div style="text-align: center; padding: 2rem;">
+          <div style="font-size: 4rem; margin-bottom: 1rem;">🍃</div>
+          <div style="font-size: 1.2rem; opacity: 0.9;">Artisanal Tea Collection</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story Section -->
+  <section class="section story-section" id="story">
+    <h2 class="section-title font-serif">Our Story</h2>
+    <p class="section-subtitle font-sans">A journey of passion, tradition, and exceptional quality</p>
+    
+    <div class="story-content">
+      <div class="story-text font-sans">
+        <p>Founded in 2015, our journey began with a simple belief: that tea should be an experience, not just a beverage. We travel to the world's most renowned tea gardens, from the misty mountains of Darjeeling to the ancient tea forests of Yunnan, seeking only the finest leaves.</p>
+        <p>Each blend is crafted by our master tea artisans, who combine traditional techniques with innovative flavors. We believe in sustainable sourcing, supporting small-scale farmers, and preserving the rich heritage of tea culture.</p>
+        <p>Our commitment extends beyond the cup—we're dedicated to creating moments of tranquility, connection, and pure enjoyment in every sip.</p>
+      </div>
+      <div class="story-image placeholder-image">
+        <div style="text-align: center; padding: 2rem; color: white;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🌿</div>
+          <div style="font-size: 1.1rem; opacity: 0.95;">Tea Garden Journey</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Featured Collections Section -->
+  <section class="section" id="collections">
+    <h2 class="section-title font-serif">Featured Collections</h2>
+    <p class="section-subtitle font-sans">Curated selections for every palate and moment</p>
+    
+    <div class="collections-grid">
+      <div class="collection-card">
+        <div class="collection-image placeholder-image">
+          <div style="color: white; font-size: 2rem;">🌱</div>
+        </div>
+        <div class="collection-content">
+          <h3 class="collection-title font-serif">Morning Awakening</h3>
+          <p class="collection-description font-sans">Energizing blends to start your day with clarity and focus. Our signature black teas and invigorating green teas are perfect for morning rituals.</p>
+          <a href="#" class="collection-link font-sans">Explore Collection →</a>
+        </div>
+      </div>
+      
+      <div class="collection-card">
+        <div class="collection-image placeholder-image">
+          <div style="color: white; font-size: 2rem;">🌸</div>
+        </div>
+        <div class="collection-content">
+          <h3 class="collection-title font-serif">Herbal Serenity</h3>
+          <p class="collection-description font-sans">Soothing herbal infusions crafted for relaxation and wellness. Chamomile, lavender, and mint blends to calm the mind and nourish the soul.</p>
+          <a href="#" class="collection-link font-sans">Explore Collection →</a>
+        </div>
+      </div>
+      
+      <div class="collection-card">
+        <div class="collection-image placeholder-image">
+          <div style="color: white; font-size: 2rem;">🍂</div>
+        </div>
+        <div class="collection-content">
+          <h3 class="collection-title font-serif">Evening Tranquility</h3>
+          <p class="collection-description font-sans">Gentle, caffeine-free blends designed for evening relaxation. Unwind with our carefully selected rooibos, honeybush, and calming herbals.</p>
+          <a href="#" class="collection-link font-sans">Explore Collection →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Testimonials Carousel -->
+  <section class="section testimonials-section">
+    <h2 class="section-title font-serif">What Our Community Says</h2>
+    <p class="section-subtitle font-sans">Stories from tea lovers around the world</p>
+    
+    <div class="testimonials-carousel">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote font-serif">"The Morning Awakening blend has become an essential part of my daily routine. The quality is exceptional, and each cup feels like a moment of luxury in my busy day."</p>
+        <div class="testimonial-author font-sans">Sarah Chen</div>
+        <div class="testimonial-location font-sans">San Francisco, CA</div>
+      </div>
+    </div>
+  </section>
+</div>

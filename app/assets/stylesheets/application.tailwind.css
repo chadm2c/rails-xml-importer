@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* Neon Dream Color Palette */
+:root {
+  --electric-purple: #9D4EDD;
+  --hot-pink: #FF5D8F;
+  --bright-yellow: #FFEA00;
+  --purple-dark: #7B2CBF;
+  --purple-light: #C77DFF;
+  --pink-dark: #FF3D6E;
+  --pink-light: #FF8FB3;
+  --yellow-dark: #FFD700;
+  --dark-bg: #1A1A2E;
+  --charcoal: #2C2C2C;
+  --soft-gray: #6B6B6B;
+  --white: #FFFFFF;
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+/* Typography */
+.font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-sans {
+  font-family: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark-bg);
+    color: white;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary { 
+    @apply text-white font-semibold py-2.5 px-6 rounded transition-all shadow-md hover:shadow-lg;
+    background: linear-gradient(135deg, var(--electric-purple) 0%, var(--hot-pink) 100%);
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--pink-dark) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.5);
+  }
+  
+  .btn-secondary { 
+    @apply font-semibold py-2.5 px-6 rounded transition-all;
+    background: var(--dark-bg);
+    color: var(--bright-yellow);
+    border: 2px solid var(--electric-purple);
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-secondary:hover {
+    background: var(--electric-purple);
+    color: white;
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.6);
+  }
+  
+  /* Form Elements */
+  .form-label { 
+    @apply block mb-2 font-medium;
+    color: var(--charcoal);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+  }
+  
+  .form-input { 
+    @apply w-full rounded border px-4 py-3 focus:outline-none focus:ring-2 transition-colors;
+    border-color: rgba(157, 78, 221, 0.4);
+    background: var(--dark-bg);
+    color: white;
+    font-family: 'Inter', sans-serif;
+  }
+  .form-input:focus {
+    border-color: var(--electric-purple);
+    box-shadow: 0 0 0 3px rgba(157, 78, 221, 0.3), 0 0 15px rgba(157, 78, 221, 0.5);
+  }
+  
+  /* Dropzone */
+  .dropzone { 
+    @apply flex flex-col items-center justify-center border-2 border-dashed rounded-xl p-8 transition cursor-pointer;
+    border-color: var(--electric-purple);
+    background: rgba(157, 78, 221, 0.1);
+  }
+  .dropzone:hover {
+    background: rgba(157, 78, 221, 0.2);
+    border-color: var(--hot-pink);
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.4);
+  }
+  
+  /* Toast/Flash Messages */
+  .toast { 
+    @apply fixed top-20 right-4 z-50 rounded-lg shadow-xl p-4 max-w-sm;
+    background: var(--dark-bg);
+    border-left: 4px solid var(--electric-purple);
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.5);
+  }
+  
+  /* Neon Dividers */
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--electric-purple), var(--hot-pink), var(--bright-yellow), transparent);
+    margin: 3rem 0;
+    max-width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 0 10px rgba(157, 78, 221, 0.5);
+  }
+  
+  /* Cards */
+  .tea-card {
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(135, 169, 107, 0.1);
+    transition: all 0.3s ease;
+  }
+  .tea-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  }
+}

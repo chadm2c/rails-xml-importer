@@ -1,0 +1,65 @@
+<% if products.any? %>
+  <div class="overflow-x-auto rounded border" style="border-color: rgba(157, 78, 221, 0.2);">
+    <table class="min-w-full divide-y" style="border-color: rgba(157, 78, 221, 0.1);">
+      <thead style="background: linear-gradient(to right, #1A1A2E, #E8E3D6);">
+        <tr>
+          <th class="px-6 py-4 text-left text-xs font-sans font-semibold uppercase tracking-wider" style="color: white;">ID</th>
+          <th class="px-6 py-4 text-left text-xs font-sans font-semibold uppercase tracking-wider" style="color: white;">External ID</th>
+          <th class="px-6 py-4 text-left text-xs font-sans font-semibold uppercase tracking-wider" style="color: white;">Name</th>
+          <th class="px-6 py-4 text-left text-xs font-sans font-semibold uppercase tracking-wider" style="color: white;">Price</th>
+          <th class="px-6 py-4 text-left text-xs font-sans font-semibold uppercase tracking-wider" style="color: white;">Created</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y" style="border-color: rgba(157, 78, 221, 0.1);">
+        <% products.each do |p| %>
+          <tr class="transition-colors group hover:opacity-90" style="background: rgba(245, 241, 232, 0.3);">
+            <td class="px-6 py-4 whitespace-nowrap">
+              <%= link_to product_path(p), class: 'text-sm font-sans font-semibold hover:underline transition-colors', style: 'color: #9D4EDD;' do %>
+                #<%= p.id %>
+              <% end %>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <span class="text-sm font-mono px-2 py-1 rounded font-sans" style="background: #1A1A2E; color: rgba(255, 255, 255, 0.8);"><%= p.external_id %></span>
+            </td>
+            <td class="px-6 py-4">
+              <%= link_to product_path(p), class: 'text-sm font-sans font-medium transition-colors', style: 'color: black;' do %>
+                <%= p.name %>
+              <% end %>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <% if p.price.present? %>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-sans font-semibold" style="background: rgba(157, 78, 221, 0.15); color: #7B2CBF;">
+                  <%= number_to_currency(p.price) %>
+                </span>
+              <% else %>
+                <span class="text-sm font-sans" style="color: rgba(255, 255, 255, 0.8);">-</span>
+              <% end %>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-sans" style="color: black;">
+              <%= time_ago_in_words(p.created_at) %> ago
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="text-center py-16">
+    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4" style="background: #1A1A2E;">
+      <svg class="w-8 h-8" style="color: #9D4EDD;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+      </svg>
+    </div>
+    <h3 class="text-lg font-serif font-semibold mb-2" style="color: white;">No products found</h3>
+    <p class="font-sans mb-6" style="color: rgba(255, 255, 255, 0.8);">Try adjusting your filters or import an XML file to get started.</p>
+    <%= link_to new_product_path, class: 'inline-flex items-center space-x-2 px-6 py-3 font-semibold rounded transition-all shadow-lg hover:shadow-xl font-sans', style: 'background: #9D4EDD; color: white;' do %>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+      </svg>
+      <span>Import XML File</span>
+    <% end %>
+  </div>
+<% end %>
+
+
+

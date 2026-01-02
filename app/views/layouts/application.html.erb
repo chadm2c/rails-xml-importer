@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Rails Xml Importer" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Google Fonts - Tea Brand Typography %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen flex flex-col" style="background: #1A1A2E;">
+    <header class="sticky top-0 z-50" style="background: rgba(26, 26, 46, 0.95); backdrop-filter: blur(10px); border-bottom: 2px solid #9D4EDD; box-shadow: 0 2px 20px rgba(157, 78, 221, 0.3);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <%= link_to root_path, class: 'flex items-center space-x-2 group' do %>
+            <div class="w-8 h-8 rounded flex items-center justify-center transform group-hover:scale-110 transition-transform" style="background: linear-gradient(135deg, #9D4EDD 0%, #FF5D8F 100%); box-shadow: 0 0 15px rgba(157, 78, 221, 0.6);">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+              </svg>
+            </div>
+            <span class="text-xl font-bold" style="background: linear-gradient(135deg, #9D4EDD 0%, #FF5D8F 50%, #FFEA00 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">XML Importer</span>
+          <% end %>
+          
+          <nav class="flex items-center space-x-1">
+            <% if user_signed_in? %>
+              <%= link_to products_path, class: 'px-4 py-2 text-sm font-sans font-medium rounded transition-colors', style: 'color: white;' do %>
+                <span class="flex items-center space-x-1 hover:opacity-80">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                  </svg>
+                  <span>Products</span>
+                </span>
+              <% end %>
+              <%= link_to new_product_path, class: 'px-4 py-2 text-sm font-sans font-medium rounded transition-colors', style: 'color: white;' do %>
+                <span class="flex items-center space-x-1 hover:opacity-80">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                  </svg>
+                  <span>Import</span>
+                </span>
+              <% end %>
+              <div class="h-6 w-px mx-2" style="background: rgba(157, 78, 221, 0.5);"></div>
+              <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg" style="background: rgba(157, 78, 221, 0.2); border: 1px solid #9D4EDD;">
+                  <div class="w-6 h-6 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #9D4EDD 0%, #FF5D8F 100%);">
+                    <span class="text-xs font-semibold text-white"><%= current_user.email.first.upcase %></span>
+                  </div>
+                  <span class="text-sm font-medium hidden sm:inline" style="color: white;"><%= current_user.email %></span>
+                </div>
+                <%= button_to destroy_user_session_path, method: :delete, class: 'px-4 py-2 text-sm font-sans font-medium rounded transition-colors', style: 'color: #FF5D8F;', form: { class: 'inline' } do %>
+                  <span class="flex items-center space-x-1 hover:opacity-80">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                    <span>Sign out</span>
+                  </span>
+                <% end %>
+              </div>
+            <% else %>
+              <%= link_to new_user_session_path, class: 'px-4 py-2 text-sm font-sans font-medium rounded transition-colors', style: 'color: white;' do %>
+                Sign in
+              <% end %>
+              <%= link_to new_user_registration_path, class: 'px-4 py-2 text-sm font-sans font-medium text-white rounded transition-all shadow-md hover:shadow-lg', style: 'background: linear-gradient(135deg, #9D4EDD 0%, #FF5D8F 100%); box-shadow: 0 0 15px rgba(157, 78, 221, 0.5);' do %>
+                Sign up
+              <% end %>
+            <% end %>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <%= render 'shared/flash' %>
+      <%= yield %>
+    </main>
+
+    <footer style="background: rgba(26, 26, 46, 0.95); border-top: 2px solid #9D4EDD; box-shadow: 0 -2px 20px rgba(157, 78, 221, 0.3);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between space-y-2 sm:space-y-0">
+          <p class="text-sm font-sans" style="color: white;">
+            Built with <span style="color: #FF5D8F;">♥</span> using Rails, Turbo & Stimulus
+          </p>
+          <div class="flex items-center space-x-4 text-sm font-sans" style="color: white;">
+            <span>© <%= Date.current.year %> XML Importer</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

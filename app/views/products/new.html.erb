@@ -1,0 +1,69 @@
+<!-- app/views/products/new.html.erb -->
+<div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="rounded overflow-hidden" style="background: #1A1A2E; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); border: 1px solid rgba(157, 78, 221, 0.1);">
+    <!-- Header -->
+    <div class="px-6 py-8" style="background: linear-gradient(135deg, #9D4EDD 0%, #7B2CBF 100%);">
+      <div class="flex items-center space-x-3 mb-2">
+        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background: rgba(255, 255, 255, 0.2);">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-serif font-semibold text-white">Import Products</h1>
+          <p class="text-sm font-sans mt-1" style="color: rgba(255, 255, 255, 0.9);">Upload an XML file to import products</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="p-8">
+      <%= form_with url: import_products_path, local: true, method: :post, multipart: true, data: { controller: 'drag-drop', action: 'dragover->drag-drop#dragover dragenter->drag-drop#dragenter dragleave->drag-drop#dragleave drop->drag-drop#drop submit->drag-drop#simulateProgress' } do |f| %>
+        <div class="mb-6" data-drag-drop-target="zone">
+          <div class="relative border-2 border-dashed rounded-xl p-12 text-center transition-all cursor-pointer group" style="border-color: rgba(157, 78, 221, 0.4); background: #1A1A2E;" data-action="click->drag-drop#pick">
+            <div class="w-full">
+              <div class="flex flex-col items-center justify-center space-y-4">
+                <div class="w-16 h-16 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform" style="background: rgba(157, 78, 221, 0.15);">
+                  <svg class="w-8 h-8" style="color: #9D4EDD;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-sans font-semibold text-lg mb-1" style="color: white;">Drop your XML file here</p>
+                  <p class="text-sm font-sans" style="color: rgba(255, 255, 255, 0.8);" data-drag-drop-target="label">or click to browse • Only .xml files are accepted</p>
+                </div>
+              </div>
+              <div class="mt-6 h-2 rounded-full overflow-hidden" style="background: rgba(157, 78, 221, 0.2);">
+                <div class="h-full rounded-full transition-all duration-300" style="width:0%; background: #9D4EDD;" data-drag-drop-target="progress"></div>
+              </div>
+            </div>
+          </div>
+          <%= file_field_tag :xml_file, accept: '.xml', class: 'hidden', data: { drag_drop_target: 'input' }, onchange: 'this.dispatchEvent(new Event("change", { bubbles: true }))', "data-action": "change->drag-drop#choose" %>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <%= submit_tag 'Upload & Import', class: 'flex-1 px-6 py-3 font-semibold rounded transition-all shadow-lg hover:shadow-xl transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed font-sans', style: 'background: #9D4EDD; color: white;' %>
+          <%= link_to products_path, class: 'px-6 py-3 font-semibold rounded transition-colors font-sans', style: 'background: #1A1A2E; color: white;' do %>
+            Cancel
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="mt-8 p-4 rounded-lg border" style="background: rgba(157, 78, 221, 0.1); border-color: rgba(157, 78, 221, 0.3);">
+        <div class="flex items-start space-x-3">
+          <svg class="w-5 h-5 flex-shrink-0 mt-0.5" style="color: #9D4EDD;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <div class="text-sm font-sans" style="color: #7B2CBF;">
+            <p class="font-semibold mb-1">File Requirements</p>
+            <ul class="list-disc list-inside space-y-1" style="color: #7B2CBF;">
+              <li>File format must be XML</li>
+              <li>Ensure the XML structure matches the expected product format</li>
+              <li>Large files may take a few moments to process</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
